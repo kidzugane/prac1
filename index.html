@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealEstatePro | Smart Property Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Externalized stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                RealEstate<span>Pro</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" id="home-tab">Browse Properties</a></li>
+                    <li><a href="#" id="about-tab">About</a></li>
+                    <li><a href="#" id="contact-tab">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Left Column: Property Listings and Comments -->
+        <div class="main-content">
+            <!-- Property Filters -->
+            <div class="filters">
+                <h2 class="section-title">Find Your Dream Home</h2>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="location-filter"><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <select id="location-filter">
+                            <option value="all">All Locations</option>
+                            <option value="Kajiado">Kajiado</option>
+                            <option value="Rongai">Rongai</option>
+                            <option value="Kiserian">Kiserian</option>
+                            <option value="Langata">Langata</option>
+                            <option value="Ngong">Ngong</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="price-range"><i class="fas fa-tag"></i> Price Range</label>
+                        <select id="price-range">
+                            <option value="all">All Prices</option>
+                            <option value="0-7000000">Under 7,000,000 ksh</option>
+                            <option value="7000000-10000000">ksh 7,000,000 - ksh 10,000,000</option>
+                            <option value="10000000-15000000">ksh 10,000,000 - ksh 15,000,000</option>
+                            <option value="15000000+">Over ksh 15,000,000</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="property-type"><i class="fas fa-building"></i> Property Type</label>
+                        <select id="property-type">
+                            <option value="all">All Types</option>
+                            <option value="house">House</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="townhouse">Townhouse</option>
+                            <option value="villa">Villa</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="bedrooms-filter"><i class="fas fa-bed"></i> Bedrooms</label>
+                        <select id="bedrooms-filter">
+                            <option value="all">Any</option>
+                            <option value="1">1 Bedroom</option>
+                            <option value="2">2 Bedrooms</option>
+                            <option value="3">3 Bedrooms</option>
+                            <option value="4">4 Bedrooms</option>
+                            <option value="5+">5+ Bedrooms</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="apply-filters">Apply Filters</button>
+            </div>
+            
+            <!-- Property Listings -->
+            <h2 class="section-title">Featured Properties</h2>
+            <div class="properties-grid" id="properties-container">
+                <!-- Properties will be loaded from your database or API -->
+                <div class="loading-message">
+                    <i class="fas fa-home fa-3x" style="color: #4fd1c7; margin-bottom: 1rem;"></i>
+                    <h3>Loading Properties...</h3>
+                    <p>Your property listings will appear here once connected to your data source.</p>
+                </div>
+            </div>
+            
+            <!-- Comments Section -->
+            <div class="comments-section">
+                <h2 class="section-title">Recent Comments</h2>
+                <div class="comments-list" id="comments-container">
+                    <!-- Comments will be loaded from your database or API -->
+                    <div class="comment">
+                        <div class="comment-author">John M.</div>
+                        <div class="comment-text">Great service! Found my dream home through RealEstatePro.</div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-author">Sarah K.</div>
+                        <div class="comment-text">Professional agents and excellent property listings.</div>
+                    </div>
+                </div>
+                
+                <div class="comment-form">
+                    <h3>Add Your Comment</h3>
+                    <textarea id="comment-text" placeholder="Share your thoughts or ask questions..."></textarea>
+                    <button id="submit-comment">Post Comment</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column: Market Insights -->
+        <div class="sidebar">
+            <div class="ai-analytics">
+                <h2 class="section-title">Market Insights</h2>
+                <div class="ai-insights">
+                    <div class="insight-card">
+                        <h4>Hot Locations</h4>
+                        <p>Kiserian and Rimap areas are currently in high demand.</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4>Popular Price Range</h4>
+                        <p>Most buyers are looking in the ksh 6,500,000 - ksh 12,500,000 range.</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4>Property Trends</h4>
+                        <p>Houses with 3-4 bedrooms are selling 25% faster than other types.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ai-analytics" style="margin-top: 2rem;">
+                <h2 class="section-title">Why Choose Us?</h2>
+                <div class="ai-insights">
+                    <div class="insight-card">
+                        <h4><i class="fas fa-check-circle" style="color: #4fd1c7;"></i> Verified Listings</h4>
+                        <p>All properties are verified by our team.</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4><i class="fas fa-clock" style="color: #4fd1c7;"></i> 24/7 Support</h4>
+                        <p>Our team is available around the clock.</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4><i class="fas fa-chart-line" style="color: #4fd1c7;"></i> Market Analysis</h4>
+                        <p>Get insights on property values and trends.</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4><i class="fas fa-handshake" style="color: #4fd1c7;"></i> Expert Guidance</h4>
+                        <p>Professional advice from experienced real estate agents.</p>
+                    </div>
+                </div>
+            </div>
+            
+          
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>RealEstatePro</h3>
+                <p>Your trusted partner in finding the perfect property. Browse thousands of verified listings.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Browse Properties</a></li>
+                    <li><a href="#">Sell Your Property</a></li>
+                    <li><a href="#">Mortgage Calculator</a></li>
+                    <li><a href="#">Contact Agents</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +254738380677 / +254721668265</li>
+                    <li><i class="fas fa-envelope"></i> info@kidzuganerealeastate.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 RealEstatePro. All rights reserved. | <a href="#" style="color: #4fd1c7;">Privacy Policy</a> | <a href="#" style="color: #4fd1c7;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const propertiesContainer = document.getElementById('properties-container');
+        const commentsContainer = document.getElementById('comments-container');
+        const applyFiltersBtn = document.querySelector('.apply-filters');
+        const submitCommentBtn = document.getElementById('submit-comment');
+        const commentTextArea = document.getElementById('comment-text');
+        const homeTab = document.getElementById('home-tab');
+        const aboutTab = document.getElementById('about-tab');
+        const contactTab = document.getElementById('contact-tab');
+        const locationFilter = document.getElementById('location-filter');
+        const priceRangeFilter = document.getElementById('price-range');
+        const propertyTypeFilter = document.getElementById('property-type');
+        const bedroomsFilter = document.getElementById('bedrooms-filter');
+
+        // State variables
+        let likedProperties = new Set();
+        let selectedPropertyId = null;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            homeTab.classList.add('active');
+            
+            // You can load properties from your database/API here
+            // Example: loadProperties();
+        });
+
+        // Function to render a property card
+        function renderPropertyCard(property) {
+            const isLiked = likedProperties.has(property.id);
+            
+            return `
+                <div class="property-card" data-id="${property.id}">
+                    <img src="${property.image}" alt="${property.title}" class="property-image">
+                    <div class="property-details">
+                        <h3 class="property-title">${property.title}</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> ${property.location}</p>
+                        <p class="property-price">${property.price.toLocaleString()} ksh</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> ${property.bedrooms} beds</span>
+                            <span><i class="fas fa-bath"></i> ${property.bathrooms} baths</span>
+                            <span><i class="fas fa-ruler-combined"></i> ${property.sqft} sqft</span>
+                        </div>
+                        <div class="property-actions">
+                            <button class="like-btn ${isLiked ? 'liked' : ''}" data-id="${property.id}">
+                                <i class="fas fa-heart"></i> <span class="like-count">${property.likes || 0}</span> Likes
+                            </button>
+                            <button class="comment-btn" data-id="${property.id}">
+                                <i class="fas fa-comment"></i> Comment
+                            </button>
+                        </div>
+                        ${property.views ? `<p style="margin-top: 10px; font-size: 0.9rem; color: #718096;"><i class="fas fa-eye"></i> ${property.views} views</p>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Function to render properties
+        function renderProperties(properties = []) {
+            if (properties.length === 0) {
+                propertiesContainer.innerHTML = `
+                    <div class="loading-message">
+                        <i class="fas fa-home fa-3x" style="color: #4fd1c7; margin-bottom: 1rem;"></i>
+                        <h3>No Properties Found</h3>
+                        <p>No properties match your current filters. Try adjusting your search criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            propertiesContainer.innerHTML = '';
+            
+            properties.forEach(property => {
+                const propertyElement = document.createElement('div');
+                propertyElement.innerHTML = renderPropertyCard(property);
+                propertiesContainer.appendChild(propertyElement.firstElementChild);
+            });
+            
+            // Add event listeners to like buttons
+            document.querySelectorAll('.like-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const propertyId = this.dataset.id;
+                    toggleLike(propertyId, this);
+                });
+            });
+            
+            // Add event listeners to comment buttons
+            document.querySelectorAll('.comment-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const propertyId = this.dataset.id;
+                    selectedPropertyId = propertyId;
+                    commentTextArea.focus();
+                    commentTextArea.placeholder = "Add your comment here...";
+                });
+            });
+        }
+
+        // Function to render comments
+        function renderComments(comments = []) {
+            commentsContainer.innerHTML = '';
+            
+            if (comments.length === 0) {
+                commentsContainer.innerHTML = '<p style="color: #718096; text-align: center;">No comments yet. Be the first to comment!</p>';
+                return;
+            }
+            
+            comments.forEach(comment => {
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment';
+                
+                commentElement.innerHTML = `
+                    <div class="comment-author">${comment.author}</div>
+                    <div class="comment-text">${comment.text}</div>
+                    <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #a0aec0;">${comment.date}</div>
+                `;
+                
+                commentsContainer.appendChild(commentElement);
+            });
+        }
+
+        // Toggle like on a property
+        function toggleLike(propertyId, buttonElement) {
+            if (likedProperties.has(propertyId)) {
+                likedProperties.delete(propertyId);
+                buttonElement.classList.remove('liked');
+            } else {
+                likedProperties.add(propertyId);
+                buttonElement.classList.add('liked');
+            }
+            
+            // Update the like count display
+            const likeCount = buttonElement.querySelector('.like-count');
+            const currentCount = parseInt(likeCount.textContent);
+            likeCount.textContent = likedProperties.has(propertyId) ? currentCount + 1 : Math.max(0, currentCount - 1);
+        }
+
+        // Filter properties based on selected filters
+        function filterProperties() {
+            const location = locationFilter.value;
+            const priceRange = priceRangeFilter.value;
+            const propertyType = propertyTypeFilter.value;
+            const bedrooms = bedroomsFilter.value;
+            
+            // This function would filter your actual property data
+            // For now, it shows a message about how to implement filtering
+            
+            propertiesContainer.innerHTML = `
+                <div class="loading-message">
+                    <i class="fas fa-filter fa-3x" style="color: #4fd1c7; margin-bottom: 1rem;"></i>
+                    <h3>Filter Applied</h3>
+                    <p>When connected to your database, properties will be filtered by:</p>
+                    <ul style="text-align: left; margin-top: 1rem; color: #4a5568;">
+                        ${location !== 'all' ? `<li><strong>Location:</strong> ${location}</li>` : ''}
+                        ${priceRange !== 'all' ? `<li><strong>Price Range:</strong> ${priceRange}</li>` : ''}
+                        ${propertyType !== 'all' ? `<li><strong>Property Type:</strong> ${propertyType}</li>` : ''}
+                        ${bedrooms !== 'all' ? `<li><strong>Bedrooms:</strong> ${bedrooms}</li>` : ''}
+                    </ul>
+                    <p style="margin-top: 1.5rem;">Connect this to your backend to see actual filtered results.</p>
+                </div>
+            `;
+        }
+
+        // Add new comment
+        function addComment() {
+            const commentText = commentTextArea.value.trim();
+            
+            if (!commentText) {
+                alert('Please enter a comment');
+                return;
+            }
+            
+            if (!selectedPropertyId) {
+                alert('Please select a property first by clicking the "Comment" button on a property card');
+                return;
+            }
+            
+            // Create new comment object
+            const newComment = {
+                id: Date.now(),
+                propertyId: selectedPropertyId,
+                author: "You",
+                text: commentText,
+                date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+            };
+            
+            // Add to comments display
+            const commentElement = document.createElement('div');
+            commentElement.className = 'comment';
+            commentElement.innerHTML = `
+                <div class="comment-author">${newComment.author}</div>
+                <div class="comment-text">${newComment.text}</div>
+                <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #a0aec0;">${newComment.date}</div>
+            `;
+            
+            commentsContainer.prepend(commentElement);
+            
+            // Clear textarea
+            commentTextArea.value = '';
+            
+            // Show success message
+            alert('Comment posted successfully!');
+        }
+
+        // Load properties from your database/API
+        async function loadProperties() {
+            try {
+                // Example API call - replace with your actual endpoint
+                // const response = await fetch('your-api-endpoint/properties');
+                // const properties = await response.json();
+                // renderProperties(properties);
+                
+                // For now, show loading state
+                propertiesContainer.innerHTML = `
+                    <div class="loading-message">
+                        <i class="fas fa-spinner fa-spin fa-3x" style="color: #4fd1c7; margin-bottom: 1rem;"></i>
+                        <h3>Loading Properties...</h3>
+                        <p>Connecting to property database...</p>
+                    </div>
+                `;
+                
+                // Simulate API delay
+                setTimeout(() => {
+                    renderProperties([]); // Empty array for demo
+                }, 1500);
+                
+            } catch (error) {
+                propertiesContainer.innerHTML = `
+                    <div class="loading-message">
+                        <i class="fas fa-exclamation-triangle fa-3x" style="color: #e53e3e; margin-bottom: 1rem;"></i>
+                        <h3>Unable to Load Properties</h3>
+                        <p>Please check your connection and try again.</p>
+                        <button onclick="loadProperties()" style="margin-top: 1rem; padding: 0.5rem 1rem; background-color: #4fd1c7; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Event Listeners
+        applyFiltersBtn.addEventListener('click', filterProperties);
+
+        submitCommentBtn.addEventListener('click', addComment);
+
+        commentTextArea.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                addComment();
+            }
+        });
+
+        // Tab switching
+        homeTab.addEventListener('click', function(e) {
+            e.preventDefault();
+            homeTab.classList.add('active');
+            aboutTab.classList.remove('active');
+            contactTab.classList.remove('active');
+            document.querySelector('.main-content').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        aboutTab.addEventListener('click', function(e) {
+            e.preventDefault();
+            aboutTab.classList.add('active');
+            homeTab.classList.remove('active');
+            contactTab.classList.remove('active');
+            alert('About page would go here');
+        });
+
+        contactTab.addEventListener('click', function(e) {
+            e.preventDefault();
+            contactTab.classList.add('active');
+            homeTab.classList.remove('active');
+            aboutTab.classList.remove('active');
+            document.querySelector('.sidebar').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
